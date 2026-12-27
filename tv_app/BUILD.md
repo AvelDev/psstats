@@ -2,13 +2,13 @@
 
 ## 编译准备
 
-使用 Linux 或 WSL，在仓库根目录准备下表中的三项开源依赖。目录 `survey/external/` 由本机管理，不随仓库分发。解压时去掉各压缩包的外层版本目录。交叉编译需要设置 `PS5_PAYLOAD_SDK`。仅运行主机模拟测试时可以直接执行 `sh tv_app/tests/host_test.sh`。
+使用 Linux 或 WSL，在仓库根目录准备下表中的三项开源依赖。目录 `survey/external/` 由本机管理，不随仓库分发。解压时去掉各压缩包的外层版本目录。交叉编译需要设置 `PS5_PAYLOAD_SDK`。固件 14.23、14.40 和 14.42 需要比 v0.50 更新的 SDK，可运行 `bash tools/setup_toolchain.sh` 安装固定提交的版本，再执行 `. ~/ps5stats-env.sh`。仅运行主机模拟测试时可以直接执行 `sh tv_app/tests/host_test.sh`。
 
 仓库已有 `payload/src/trust_anchors.h`，普通构建无需额外下载根证书。若自行提供 `survey/certs/*.pem`，构建工具会用这些文件生成信任列表。
 
 ## Build inputs
 
-Use Linux or WSL with a C compiler, Python 3, Make and the [PS5 Payload SDK](https://github.com/ps5-payload-dev/sdk). RC8 was built with SDK v0.50. Set `PS5_PAYLOAD_SDK` to the SDK directory. Extract the following dependencies under the repository root, removing any versioned parent directory.
+Use Linux or WSL with a C compiler, Python 3, Make and the [PS5 Payload SDK](https://github.com/ps5-payload-dev/sdk). RC8 was built with SDK v0.50. Firmware 14.23, 14.40 and 14.42 need a newer SDK commit: payloads linked with v0.50 crash there before `main()`. Run `bash tools/setup_toolchain.sh` for a rootless setup with the pinned commit, then `. ~/ps5stats-env.sh`. Set `PS5_PAYLOAD_SDK` to the SDK directory. Extract the following dependencies under the repository root, removing any versioned parent directory.
 
 | Dependency | Required files in this checkout |
 | --- | --- |
